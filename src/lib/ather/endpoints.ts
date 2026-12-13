@@ -139,7 +139,9 @@ export async function fetchAtherRaw<T = unknown>(
   try {
     const headers: Record<string, string> = {
       Accept: 'application/json',
-      'User-Agent': 'AtherApp/11.0.0 (Android; AtherCompanion)',
+      'Accept-Charset': 'UTF-8',
+      'User-Agent': 'Ktor client',
+      Source: process.env.ATHER_APP_SOURCE || 'ATHER_APP/13.6.0',
     };
     if (auth.bearerToken) {
       headers['Authorization'] = auth.bearerToken.startsWith('Bearer ')
