@@ -36,7 +36,14 @@ export function AtherOtpLoginCard() {
       const data = await res.json();
       setServerResponse(data);
       if (!data.ok) {
-        setErrorMsg(data.error || `Failed to send OTP (HTTP ${data.status})`);
+        const rawText = typeof data?.data?.rawText === 'string' ? data.data.rawText : '';
+        if (data.status === 403 && rawText.includes('Cloudflare')) {
+          setErrorMsg(
+            'Cloudflare on ather.io blocked this cloud server IP (HTTP 403). Use your local app (http://localhost:3001/login) from your Indian residential IP to sign in.'
+          );
+        } else {
+          setErrorMsg(data.error || `Failed to send OTP (HTTP ${data.status})`);
+        }
       } else {
         setOtpSent(true);
         setStatusMsg(`OTP sent (HTTP ${data.status}).`);

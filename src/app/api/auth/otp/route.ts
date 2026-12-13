@@ -6,6 +6,8 @@ import {
 } from '@/lib/ather/endpoints';
 import { SESSION_COOKIE_NAME, encryptSessionPayload } from '@/lib/ather/session';
 
+export const preferredRegion = 'bom1';
+
 export async function POST(request: NextRequest) {
   let body: {
     action?: 'generate' | 'verify';

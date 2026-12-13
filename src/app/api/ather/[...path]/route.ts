@@ -13,6 +13,8 @@ import { resolveAtherAuth } from '@/lib/ather/session';
 import { recordTelemetrySnapshot } from '@/lib/ather/snapshots';
 import type { VehicleCommandType } from '@/types/ather';
 
+export const preferredRegion = 'bom1';
+
 type RouteParams = { params: Promise<{ path: string[] }> };
 
 export async function GET(request: NextRequest, context: RouteParams) {
