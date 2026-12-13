@@ -1,8 +1,11 @@
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import type { LiveTelemetry, TelemetrySnapshot } from '@/types/ather';
 
-const DATA_DIR = path.join(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'ather-snapshots')
+  : path.join(process.cwd(), '.data');
 const SNAPSHOTS_FILE = path.join(DATA_DIR, 'telemetry-snapshots.json');
 const MAX_SNAPSHOTS = 500;
 
