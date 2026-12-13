@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useMemo } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
   BatteryCharging,
   BellRing,
   Clock,
   Gauge,
+  LogIn,
   PowerOff,
   ShieldAlert,
   Zap,
@@ -20,7 +22,6 @@ import {
   YAxis,
 } from 'recharts';
 import { useAther } from '@/components/AtherProvider';
-import { AtherOtpLoginCard } from '@/components/AtherOtpLoginCard';
 import {
   Badge,
   Button,
@@ -107,8 +108,26 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      {/* Login Card when not connected */}
-      {!tokenHealth.configured && <AtherOtpLoginCard />}
+      {/* Prompt to separate /login page when not connected */}
+      {!tokenHealth.configured && (
+        <Card className="border-emerald-500/25">
+          <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4 py-5">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="text-sm font-semibold text-zinc-100">
+                Connect Your Ather Scooter
+              </div>
+              <p className="text-xs text-zinc-400">
+                Sign in with your Ather mobile number and OTP on the login page to load live telemetry.
+              </p>
+            </div>
+            <Link href="/login">
+              <Button variant="primary">
+                <LogIn className="h-4 w-4" /> Go to Login
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Real API Error Banner */}
       {tokenHealth.configured && apiError && (

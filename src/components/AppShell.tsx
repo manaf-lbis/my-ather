@@ -9,6 +9,7 @@ import {
   BatteryCharging,
   Code2,
   Gauge,
+  LogIn,
   RefreshCw,
   Route,
   Settings,
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { href: '/rides', label: 'Trip Logs', icon: Route },
   { href: '/inspector', label: 'API Inspector', icon: Code2 },
   { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/login', label: 'Login', icon: LogIn },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
